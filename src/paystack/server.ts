@@ -114,14 +114,15 @@ app.post('/send-booking-email', async (req, res) => {
             padding: 0;
         }
         .header {
-            background-color: #8a6735;
+            background-color: #f8f9fa;
+              border: 1px solid #ddd;
             color: white;
             padding: 15px 20px;
             border-radius: 8px 8px 0 0;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            flex-wrap: nowrap;
+        
         }
         .header h2 {
             margin: 0;
@@ -142,7 +143,7 @@ app.post('/send-booking-email', async (req, res) => {
             border-radius: 0 0 8px 8px;
         }
         .booking-details {
-            background-color: #f8f9fa;
+         
             padding: 15px;
             border-radius: 6px;
             margin-bottom: 20px;
@@ -188,17 +189,19 @@ app.post('/send-booking-email', async (req, res) => {
             }
             .header {
                 padding: 10px 15px;
-                justify-content: space-between;
+                justify-content: center;
                 align-items: center;
             }
             .header h2 {
                 font-size: 18px;
             }
             .image-logo {
-                height: 60px;
-                width: 51px;
-                max-width: 51px;
-                max-height: 60px;
+                height: 70px;
+                width: 100px;
+                max-width: 75px;
+                max-height: 100px;
+                object-fit: cover;
+
             }
             .content {
                 padding: 15px;
@@ -225,10 +228,12 @@ app.post('/send-booking-email', async (req, res) => {
 <body>
     <div class="container">
         <div class="header">
-            <h2>Booking Confirmation</h2>
+              
             <img class="image-logo" src="https://firebasestorage.googleapis.com/v0/b/cbt-sass.firebasestorage.app/o/my-logo.png?alt=media&token=835579ff-31ba-445a-a1b7-5045438cb8d1" alt="Aagwarzo Sports Arena Logo" style="max-width: 100%;">
         </div>
+    
         <div class="content">
+              <h2 style="text-align: center;">Booking Confirmation</h2>
             <p style="margin: 0 0 15px;">Dear ${firstName} ${lastName},</p>
             <p style="margin: 0 0 15px;">Thank you for choosing our service. We are pleased to confirm your booking. Below are the details:</p>
             <div class="booking-details">
@@ -262,7 +267,7 @@ app.post('/send-booking-email', async (req, res) => {
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Amount Paid:</div>
-                    <div class="detail-value amount">${amount} NGN</div>
+                    <div class="detail-value amount">₦ {amount} </div>
                 </div>
             </div>
             <p style="margin: 0 0 15px;">
