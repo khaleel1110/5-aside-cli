@@ -81,13 +81,13 @@ app.post('/send-booking-email', async (req, res) => {
             localGovernment,
             address,
             appointmentDate,
-            appointmentStartHour,
+            appointment,
             appointmentDuration,
             paymentReference,
             amount
         } = req.body;
 
-        const { date, time } = formatBookingDateTime(appointmentDate, appointmentStartHour, appointmentDuration);
+        const { date, time } = formatBookingDateTime(appointmentDate, appointment, appointmentDuration);
 
         const userMailOptions = {
             from: 'aagwarzosportsarena@gmail.com',
@@ -241,22 +241,12 @@ app.post('/send-booking-email', async (req, res) => {
                     <div class="detail-label">Booking ID:</div>
                     <div class="detail-value">${paymentReference}</div>
                 </div>
-                <div class="detail-row">
-                    <div class="detail-label">Date:</div>
-                    <div class="detail-value">${date}</div>
-                </div>
+             
                 <div class="detail-row">
                     <div class="detail-label">Time:</div>
-                    <div class="detail-value">${time}</div>
+                    <div class="detail-value">${appointment}</div>
                 </div>
-                <div class="detail-row">
-                    <div class="detail-label">Duration:</div>
-                    <div class="detail-value">${appointmentDuration} hour(s)</div>
-                </div>
-                <div class="detail-row">
-                    <div class="detail-label">Location:</div>
-                    <div class="detail-value">${location}, ${localGovernment}</div>
-                </div>
+         
                 <div class="detail-row">
                     <div class="detail-label">Address:</div>
                     <div class="detail-value">${address}</div>
@@ -267,7 +257,7 @@ app.post('/send-booking-email', async (req, res) => {
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Amount Paid:</div>
-                    <div class="detail-value amount">₦ {amount} </div>
+                    <div class="detail-value amount">₦ ${amount} </div>
                 </div>
             </div>
             <p style="margin: 0 0 15px;">
